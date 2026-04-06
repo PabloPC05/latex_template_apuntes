@@ -1,0 +1,209 @@
+\usepackage[utf8]{inputenc}
+
+% Colores
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+% Matemáticas
+\usepackage[makeroom]{cancel}%cancel lines math
+\usepackage{dsfont}%fonts
+\usepackage{multicol}
+\usepackage{amsmath}
+\usepackage{esint}
+\usepackage{bigints}
+\usepackage{amsfonts}
+\usepackage{amsmath,xparse}%matrices
+\usepackage{amssymb}%math symbols
+\usepackage{braket}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{xhfill}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usepackage[most]{tcolorbox}
+\usepackage{pgfplots}
+\usetikzlibrary{3d, arrows, calc, patterns, decorations.markings, decorations.pathreplacing, angles, quotes}
+\pgfplotsset{compat=1.18}
+
+% Hipervínculos e imágenes
+\usepackage{graphicx}
+\usepackage{comment}
+\usepackage{url}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{chngcntr}
+\counterwithout{figure}{section}
+\counterwithout{table}{section}
+
+% Comandos matemáticos personalizados (Shortcuts)
+\newcommand{\s}{\text{ }}%Space in math mode
+\newcommand{\trace}{\text{trace}\,}%Trace command
+\newcommand{\rank}{\text{rank}\,}%Rank command
+\newcommand{\R}{\mathbb{R}}%Real Numbers
+\newcommand{\Z}{\mathbb{Z}}%Integers
+\newcommand{\Q}{\mathbb{Q}}%Rational Numbers
+\newcommand{\Hbt}{\mathcal{H}}%Hilbert Space
+\newcommand{\F}{\mathcal{F}}%Hilbert Space
+\newcommand{\C}{\mathbb{C}}%Complex Numbers
+\newcommand{\N}{\mathbb{N}}%Natural Numbers
+\newcommand{\Imat}{\mathds{1}}%Identity Matrix
+
+\newcommand{\uni}{\bigcup_{i=1}^{\infty}}
+\newcommand{\unj}{\bigcup_{j=1}^{\infty}}
+\newcommand{\unk}{\bigcup_{k=1}^{\infty}}
+\newcommand{\inti}{\bigcap_{i=1}^{\infty}}
+\newcommand{\intj}{\bigcap_{j=1}^{\infty}}
+\newcommand{\intk}{\bigcap_{k=1}^{\infty}}
+\newcommand{\si}{\sum_{i=1}^{\infty}}
+\newcommand{\sj}{\sum_{j=1}^{\infty}}
+\newcommand{\sk}{\sum_{k=1}^{\infty}}
+
+\newcommand{\rn} {\mathbb{R}^n}
+\newcommand{\inr} {\in \mathbb{R}}
+\newcommand{\inrn} {\in \mathbb{R}^n}
+\newcommand{\vol} {\text{vol}}
+
+\newcommand{\expected}[1]{\left\langle#1\right\rangle}
+\newcommand{\naturalset}[2]{#1=1,\;2,\;...,\;#2}
+\newcommand{\vectorset}[3]{#1=\{#2_1,\;#2_2,\;...,\;#2_{#3}\}}
+
+% Márgenes
+\usepackage[a4paper, total={7in, 10in}]{geometry}
+\setlength{\parindent}{0em}
+\setlength{\parskip}{0.5em}
+
+% Idioma (Español configurado para no romper TikZ)
+\usepackage[spanish,es-noquoting,es-noshorthands]{babel}
+\addto\captionsspanish{\renewcommand{\proofname}{Demostración}}
+
+% Entornos (Theorems, Propositions, etc.)
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage[framemethod=TikZ]{mdframed}
+
+\colorlet{LightGray}{gray!15}
+\colorlet{LightOrange}{orange!15}
+\colorlet{LightGreen}{green!15}
+\colorlet{LightBlue}{blue!15}
+\colorlet{LightRed}{red!15}
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+
+% Estilos de teoremas
+\declaretheoremstyle[
+headfont=\bfseries,
+notebraces={[}{]},
+bodyfont=\normalfont\itshape,
+headpunct={},
+postheadspace=\newline,
+postheadhook={\textcolor{black}{\rule[.6ex]{\linewidth}{0.4pt}}\\},
+spacebelow= 5pt,
+spaceabove= 10pt,
+mdframed={
+    backgroundcolor=LightRed,
+    innertopmargin=6pt,
+    roundcorner=5pt,
+    innerbottommargin=6pt,
+    skipabove=\parsep,
+    skipbelow=\parsep }
+]{myTheoremStyle}
+
+\declaretheorem[style=myTheoremStyle, numberwithin=section]{teorema}
+
+\declaretheoremstyle[
+headfont=\bfseries,
+notebraces={[}{]},
+bodyfont=\normalfont\itshape,
+headpunct={},
+postheadspace=\newline,
+postheadhook={\textcolor{black}{\rule[.6ex]{\linewidth}{0.4pt}}\\},
+spacebelow= 5pt,
+spaceabove= 10pt,
+mdframed={
+    backgroundcolor=LightOrange,
+    innertopmargin=6pt,
+    roundcorner=5pt,
+    innerbottommargin=6pt,
+    skipabove=\parsep,
+    skipbelow=\parsep }
+]{myPropositionStyle}
+
+\declaretheorem[style=myPropositionStyle, numberwithin=section]{proposición}
+\declaretheorem[style=myPropositionStyle, numberwithin=section]{corolario}
+\declaretheorem[style=myPropositionStyle, numberwithin=section]{lema}
+
+\declaretheoremstyle[
+headfont=\bfseries,
+notebraces={[}{]},
+bodyfont=\normalfont\itshape,
+headpunct={},
+postheadspace=\newline,
+postheadhook={\textcolor{black}{\rule[.6ex]{\linewidth}{0.4pt}}\\},
+spacebelow= 5pt,
+spaceabove= 10pt,
+mdframed={
+    backgroundcolor=LightBlue,
+    innertopmargin=6pt,
+    roundcorner=5pt,
+    innerbottommargin=6pt,
+    skipabove=\parsep,
+    skipbelow=\parsep }
+]{myDefinitionStyle}
+
+\declaretheorem[style=myDefinitionStyle, numberwithin=section]{definición}
+
+\declaretheoremstyle[
+headfont=\bfseries,
+notebraces={[}{]},
+bodyfont=\normalfont\itshape,
+headpunct={},
+postheadspace=\newline,
+postheadhook={\textcolor{black}{\rule[.6ex]{\linewidth}{0.4pt}}\\},
+spacebelow= 5pt,
+spaceabove= 10pt,
+mdframed={
+    backgroundcolor=LightGreen,
+    innertopmargin=6pt,
+    roundcorner=5pt,
+    innerbottommargin=6pt,
+    skipabove=\parsep,
+    skipbelow=\parsep }
+]{myObservationStyle}
+
+\declaretheorem[style=myObservationStyle, numberwithin=section]{observación}
+
+% Comandos cortos para los entornos
+\newcommand{\teo}[1]{\begin{teorema}#1\end{teorema}}
+\newcommand{\prop}[1]{\begin{proposición}#1\end{proposición}}
+\newcommand{\cor}[1]{\begin{corolario}#1\end{corolario}}
+\newcommand{\lem}[1]{\begin{lema}#1\end{lema}}
+\newcommand{\defi}[1]{\begin{definición}#1\end{definición}}
+\newcommand{\obs}[1]{\begin{observación}#1\end{observación}}
+\newcommand{\dem}[1]{\begin{proof}#1\end{proof}}
+
+% Caja personalizada para Ejemplos
+\newtcolorbox{mybox}[2][]{%
+  colback=white, colframe=black, colbacktitle=black, coltitle=white,
+  fonttitle=\bfseries, enhanced, boxrule=0.5pt, left=10pt, right=10pt, top=10pt, bottom=10pt,
+  breakable,
+  overlay first ={\node[draw=blue!50!black, thick, fill=black, rounded corners=1mm, yshift=0pt, xshift=1cm, left, text=white, anchor=west, font=\bfseries] at (frame.north west) {#2};},
+  overlay unbroken ={\node[draw=blue!50!black, thick, fill=black, rounded corners=1mm, yshift=0pt, xshift=1cm, left, text=white, anchor=west, font=\bfseries] at (frame.north west) {#2};},
+  #1
+}
+
+\newcommand{\ejemplo}[1]{\vspace{0.25em}\begin{mybox}{Ejemplo}#1\end{mybox}\vspace{0.25em}}
+
+% Tabla de Contenidos con puntos
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+\usepackage{hyperref}
+\usepackage{cleveref}
+\crefname{teorema}{Teorema}{Teoremas}
+\crefname{proposición}{Proposición}{Proposiciones}
+\crefname{definición}{Definición}{Definiciones}
+\crefname{lema}{Lema}{Lemas}
+\crefname{corolario}{Corolario}{Corolarios}
+\crefname{observación}{Observación}{Observaciones}
+
+\newenvironment{sol}{\emph{Solución:}}{\qed}
